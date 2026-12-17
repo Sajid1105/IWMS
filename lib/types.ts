@@ -13,12 +13,3 @@ export type DispatchInput = {
   p_batch_id: string; p_quantity: number;
   p_delivery_reference: string; p_remarks: string | null;
 };
-
-// Critical writes must call database RPC, never direct quantity update:
-const { data, error } = await supabase.rpc("dispatch_batch", {
-  p_batch_id: batchId,
-  p_quantity: quantity,
-  p_delivery_reference: deliveryReference,
-  p_remarks: remarks || null
-});
-if (error) throw error;
